@@ -186,11 +186,11 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
   const navItems = [
     { id: 'home', label: 'Overview', icon: Home, badge: null },
     { id: 'kitchen', label: 'My Kitchen Inventory', icon: Layers, badge: ingredients.length, badgeStyle: 'bg-slate-100 text-slate-600' },
-    { id: 'planner', label: 'AI Prep Assistant', icon: Sparkles, badge: mealPlan ? 'Active' : null, badgeStyle: 'bg-emerald-500 text-white' },
+    { id: 'planner', label: 'AI Prep Assistant', icon: Sparkles, badge: mealPlan ? 'Active' : null, badgeStyle: 'bg-emerald-600 text-white' },
     { id: 'saved', label: 'Saved Plans & Logs', icon: Calendar, badge: savedPlans.length, badgeStyle: 'bg-slate-100 text-slate-600' },
     { id: 'shopping', label: 'Smart Shopping List', icon: ShoppingCart, badge: shoppingItems.filter((i) => !i.checked).length, badgeStyle: 'bg-orange-100 text-orange-700' },
     { id: 'prices', label: 'Price Book', icon: Tag, badge: Object.keys(priceBook).length, badgeStyle: 'bg-slate-100 text-slate-600' },
-    { id: 'consistency', label: 'My Consistency', icon: Activity, badge: streak > 0 ? `${streak}d` : null, badgeStyle: 'bg-emerald-500 text-white' },
+    { id: 'consistency', label: 'My Consistency', icon: Activity, badge: streak > 0 ? `${streak}d` : null, badgeStyle: 'bg-emerald-600 text-white' },
   ];
 
   const slides = [
@@ -242,14 +242,14 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
       <main className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex-1 w-full lg:grid lg:grid-cols-12 lg:gap-8 relative">
         {drawerOpen && <div className="fixed inset-0 bg-slate-900/50 z-30 lg:hidden" onClick={() => setDrawerOpen(false)} />}
 
-        <aside className={`fixed lg:static top-0 left-0 h-full lg:h-auto w-72 lg:w-auto z-40 lg:z-auto lg:col-span-3 p-4 lg:p-0 overflow-y-auto bg-slate-50 lg:bg-transparent shadow-xl lg:shadow-none transition-transform duration-300 ${drawerOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+        <aside aria-hidden={!drawerOpen} className={`fixed lg:static top-0 left-0 h-full lg:h-auto w-72 lg:w-auto z-40 lg:z-auto lg:col-span-3 p-4 lg:p-0 overflow-y-auto bg-slate-50 lg:bg-transparent shadow-xl lg:shadow-none transition-transform duration-300 ${drawerOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
           <div className="flex items-center justify-between mb-3 lg:hidden">
             <span className="font-black text-slate-900 flex items-center gap-2"><ChefHat className="h-5 w-5 text-emerald-600" /> PrepPro</span>
             <button onClick={() => setDrawerOpen(false)} className="p-1.5 rounded-lg hover:bg-slate-200"><X className="h-5 w-5 text-slate-500" /></button>
           </div>
           <div className="flex flex-col space-y-4">
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 px-2">Navigation</p>
+              <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 px-2">Navigation</h2>
               <nav className="space-y-1">
                 {navItems.map(({ id, label, icon: Icon, badge, badgeStyle }) => (
                   <button key={id} onClick={() => goto(id)} className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${activeTab === id ? 'bg-emerald-50 text-emerald-700 shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}>
@@ -273,7 +273,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                   <button key={s.label} onClick={() => goto(s.tab)} className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-left hover:border-emerald-200 hover:shadow-md transition-all">
                     <s.Icon className="h-5 w-5 text-emerald-600 mb-2" />
                     <p className="text-xl font-black text-slate-900 truncate">{s.value}</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{s.label}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{s.label}</p>
                   </button>
                 ))}
               </div>
@@ -288,8 +288,8 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 {[{ id: 'planner', t: 'Generate a prep plan', d: 'Batch cook from what you have', Icon: Sparkles }, { id: 'shopping', t: 'Smart shopping list', d: 'Prices, totals & nearby stores', Icon: ShoppingCart }, { id: 'prices', t: 'Price book', d: 'Track deals over time', Icon: Tag }, { id: 'consistency', t: 'My consistency', d: 'Streaks & habit heatmap', Icon: Activity }].map((c) => (
                   <button key={c.id} onClick={() => goto(c.id)} className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 text-left flex items-center gap-4 hover:border-emerald-200 hover:shadow-md transition-all group">
                     <div className="h-11 w-11 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0"><c.Icon className="h-5 w-5 text-emerald-600" /></div>
-                    <div className="flex-1 min-w-0"><p className="font-bold text-slate-900">{c.t}</p><p className="text-xs text-slate-400">{c.d}</p></div>
-                    <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
+                    <div className="flex-1 min-w-0"><p className="font-bold text-slate-900">{c.t}</p><p className="text-xs text-slate-500">{c.d}</p></div>
+                    <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
                   </button>
                 ))}
               </div>
@@ -318,11 +318,11 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                   <input value={newIngName} onChange={(e) => setNewIngName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddIngredient()} placeholder="Ingredient name" className="sm:col-span-5 px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
                   <input value={newIngQuantity} onChange={(e) => setNewIngQuantity(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddIngredient()} placeholder="Qty (e.g. 500g)" className="sm:col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
                   <input type="date" value={newIngExpiry} onChange={(e) => setNewIngExpiry(e.target.value)} title="Use-by date (optional)" className="sm:col-span-4 px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-                  <select value={newIngCategory} onChange={(e) => setNewIngCategory(e.target.value)} className="sm:col-span-5 px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
-                  <select value={newIngStatus} onChange={(e) => setNewIngStatus(e.target.value)} className="sm:col-span-5 px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
+                  <select value={newIngCategory} onChange={(e) => setNewIngCategory(e.target.value)} aria-label="Ingredient category" className="sm:col-span-5 px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
+                  <select value={newIngStatus} onChange={(e) => setNewIngStatus(e.target.value)} aria-label="Stock status" className="sm:col-span-5 px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
                   <button onClick={handleAddIngredient} className="sm:col-span-2 flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-3 py-2.5 transition-colors"><Plus className="h-5 w-5" /> <span className="sm:hidden">Add item</span></button>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-2 flex items-center gap-1"><Clock className="h-3 w-3" /> Add a use-by date and the planner will cook those items first.</p>
+                <p className="text-[11px] text-slate-500 mt-2 flex items-center gap-1"><Clock className="h-3 w-3" /> Add a use-by date and the planner will cook those items first.</p>
               </div>
 
               {ingredients.length === 0 ? (
@@ -331,13 +331,13 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 <div className="space-y-5">
                   {grouped.map(({ cat, items }) => (
                     <div key={cat} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-                      <div className="px-5 py-3 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between"><p className="text-sm font-bold text-slate-700">{cat}</p><span className="text-xs text-slate-400 font-semibold">{items.length}</span></div>
+                      <div className="px-5 py-3 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between"><p className="text-sm font-bold text-slate-700">{cat}</p><span className="text-xs text-slate-500 font-semibold">{items.length}</span></div>
                       <ul className="divide-y divide-slate-50">
                         {items.map((item) => (
                           <li key={item.id} className="px-5 py-3 flex items-center gap-3">
-                            <div className="flex-1 min-w-0"><p className="font-semibold text-slate-800 truncate">{item.name}</p><div className="flex items-center gap-2 flex-wrap mt-0.5"><p className="text-xs text-slate-400">{item.quantity}</p><ExpiryChip date={item.expiry} /></div></div>
-                            <select value={item.status} onChange={(e) => handleUpdateStatus(item.id, e.target.value)} className={`text-xs font-semibold rounded-full px-3 py-1 border-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-300 ${STATUS_STYLES[item.status]}`}>{STATUSES.map((s) => <option key={s} className="bg-white text-slate-700">{s}</option>)}</select>
-                            <button onClick={() => handleRemoveIngredient(item.id)} className="text-slate-300 hover:text-rose-500 transition-colors"><Trash2 className="h-4 w-4" /></button>
+                            <div className="flex-1 min-w-0"><p className="font-semibold text-slate-800 truncate">{item.name}</p><div className="flex items-center gap-2 flex-wrap mt-0.5"><p className="text-xs text-slate-500">{item.quantity}</p><ExpiryChip date={item.expiry} /></div></div>
+                            <select value={item.status} onChange={(e) => handleUpdateStatus(item.id, e.target.value)} aria-label={`Status for ${item.name}`} className={`text-xs font-semibold rounded-full px-3 py-1 border-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-300 ${STATUS_STYLES[item.status]}`}>{STATUSES.map((s) => <option key={s} className="bg-white text-slate-700">{s}</option>)}</select>
+                            <button onClick={() => handleRemoveIngredient(item.id)} aria-label={`Remove ${item.name}`} className="text-slate-400 hover:text-rose-500 transition-colors"><Trash2 className="h-4 w-4" /></button>
                           </li>
                         ))}
                       </ul>
@@ -355,16 +355,16 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-5"><Sparkles className="h-5 w-5 text-emerald-600" /> AI Prep Assistant</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Days to prep for</label>
+                    <label className="text-xs font-bold text-slate-600 uppercase tracking-wide">Days to prep for</label>
                     <div className="mt-2 flex items-center gap-3">
-                      <button onClick={() => setPrepDays((d) => Math.max(1, d - 1))} className="h-9 w-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold">-</button>
-                      <span className="text-2xl font-black text-emerald-700 w-10 text-center">{prepDays}</span>
-                      <button onClick={() => setPrepDays((d) => Math.min(7, d + 1))} className="h-9 w-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold">+</button>
-                      <span className="text-sm text-slate-400">day{prepDays > 1 ? 's' : ''}</span>
+                      <button onClick={() => setPrepDays((d) => Math.max(1, d - 1))} aria-label="Decrease prep days" className="h-9 w-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold">-</button>
+                      <span className="text-2xl font-black text-emerald-700 w-10 text-center" aria-live="polite">{prepDays}</span>
+                      <button onClick={() => setPrepDays((d) => Math.min(7, d + 1))} aria-label="Increase prep days" className="h-9 w-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold">+</button>
+                      <span className="text-sm text-slate-500">day{prepDays > 1 ? 's' : ''}</span>
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Avoid / allergies</label>
+                    <label className="text-xs font-bold text-slate-600 uppercase tracking-wide">Avoid / allergies</label>
                     <input value={excludeIngredients} onChange={(e) => setExcludeIngredients(e.target.value)} placeholder="e.g. peanuts, shellfish" className="mt-2 w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
                   </div>
                 </div>
@@ -379,12 +379,12 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                       <button onClick={() => setPantryOnly((v) => !v)} className={chip(pantryOnly)}>{pantryOnly ? <CheckSquare className="h-4 w-4" /> : <Square className="h-4 w-4" />} Use only what I have</button>
                       <button onClick={() => setStaplesMode((v) => !v)} className={chip(staplesMode)}>{staplesMode ? <CheckSquare className="h-4 w-4" /> : <Square className="h-4 w-4" />} Staples mode</button>
                     </div>
-                    {pantryOnly && <p className="text-[11px] text-slate-400 mt-2">No shopping suggested - cooks strictly from your in-stock items.</p>}
+                    {pantryOnly && <p className="text-[11px] text-slate-500 mt-2">No shopping suggested - cooks strictly from your in-stock items.</p>}
                   </div>
                   <div>
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Budget cap (optional)</label>
-                    <div className="mt-2 flex items-center gap-2"><span className="text-sm font-semibold text-slate-400">{sym}</span><input value={budgetCap} onChange={(e) => setBudgetCap(e.target.value.replace(/[^0-9.]/g, ''))} inputMode="decimal" placeholder="e.g. 5000" className="w-36 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />{budgetCap && <button onClick={() => setBudgetCap('')} className="text-xs text-slate-400 hover:text-rose-500">clear</button>}</div>
-                    <p className="text-[11px] text-slate-400 mt-2">Keeps any suggested shopping under this total.</p>
+                    <div className="mt-2 flex items-center gap-2"><span className="text-sm font-semibold text-slate-500">{sym}</span><input value={budgetCap} onChange={(e) => setBudgetCap(e.target.value.replace(/[^0-9.]/g, ''))} inputMode="decimal" placeholder="e.g. 5000" className="w-36 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />{budgetCap && <button onClick={() => setBudgetCap('')} className="text-xs text-slate-500 hover:text-rose-600">clear</button>}</div>
+                    <p className="text-[11px] text-slate-500 mt-2">Keeps any suggested shopping under this total.</p>
                   </div>
                 </div>
                 <button onClick={handleGenerateMealPrepPlan} disabled={loading} className="mt-6 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-60 text-white font-bold py-3 rounded-xl transition-all">{loading ? (<><Loader2 className="h-5 w-5 animate-spin" /> Building your batch plan...</>) : (<><Sparkles className="h-5 w-5" /> Generate Meal Prep Plan</>)}</button>
@@ -406,7 +406,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                       <span className="flex items-center gap-1 bg-cyan-50 text-cyan-700 px-3 py-1.5 rounded-full"><Calendar className="h-3.5 w-3.5" /> {prepDays} days {dietGoal}</span>
                       {pantryOnly && <span className="flex items-center gap-1 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full"><PackagePlus className="h-3.5 w-3.5" /> Pantry-only</span>}
                       {staplesMode && <span className="flex items-center gap-1 bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full"><Store className="h-3.5 w-3.5" /> Staples</span>}
-                      {budgetCap && <span className="flex items-center gap-1 bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full"><Wallet className="h-3.5 w-3.5" /> Under {sym}{budgetCap}</span>}
+                      {budgetCap && <span className="flex items-center gap-1 bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full"><Wallet className="h-3.5 w-3.5" /> Under {sym}{budgetCap}</span>}
                     </div>
                   </div>
                   {mealPlan.prepStepsBatch?.length > 0 && (
@@ -415,8 +415,8 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                       <ul className="space-y-2">
                         {mealPlan.prepStepsBatch.map((step, idx) => { const done = completedBatchSteps[idx]; return (
                           <li key={idx} onClick={() => toggleBatchStep(idx)} className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-all ${done ? 'bg-emerald-50' : 'bg-slate-50 hover:bg-slate-100'}`}>
-                            {done ? <CheckSquare className="h-5 w-5 text-emerald-600 mt-0.5 shrink-0" /> : <Square className="h-5 w-5 text-slate-300 mt-0.5 shrink-0" />}
-                            <div className="flex-1"><p className={`text-sm ${done ? 'line-through text-slate-400' : 'text-slate-700'}`}><span className="font-bold text-slate-900">Step {step.stepNumber}.</span> {step.instruction}</p><p className="text-xs text-slate-400 mt-0.5">{step.estimatedTime}</p></div>
+                            {done ? <CheckSquare className="h-5 w-5 text-emerald-600 mt-0.5 shrink-0" /> : <Square className="h-5 w-5 text-slate-400 mt-0.5 shrink-0" />}
+                            <div className="flex-1"><p className={`text-sm ${done ? 'line-through text-slate-400' : 'text-slate-700'}`}><span className="font-bold text-slate-900">Step {step.stepNumber}.</span> {step.instruction}</p><p className="text-xs text-slate-500 mt-0.5">{step.estimatedTime}</p></div>
                           </li>); })}
                       </ul>
                     </div>
@@ -424,14 +424,14 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {mealPlan.recipes?.map((r) => (
                       <button key={r.id} onClick={() => setSelectedRecipe(r)} className="text-left bg-white rounded-2xl shadow-sm border border-slate-100 p-5 hover:border-emerald-200 hover:shadow-md transition-all group">
-                        <div className="flex items-start justify-between"><h4 className="font-bold text-slate-900 pr-2">{r.name}</h4><ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all shrink-0" /></div>
+                        <div className="flex items-start justify-between"><h4 className="font-bold text-slate-900 pr-2">{r.name}</h4><ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all shrink-0" /></div>
                         <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
                           <span className="flex items-center gap-1"><Utensils className="h-3 w-3" /> {r.portions} portions</span>
                           <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {r.prepTime} prep</span>
                           <span className="flex items-center gap-1"><Flame className="h-3 w-3" /> {r.cookTime} cook</span>
                           {r.substitutions?.length > 0 && <span className="flex items-center gap-1 text-emerald-600"><Repeat className="h-3 w-3" /> {r.substitutions.length} swaps</span>}
                         </div>
-                        <div className="mt-3 grid grid-cols-4 gap-2 text-center">{['calories', 'protein', 'carbs', 'fat'].map((k) => (<div key={k} className="bg-slate-50 rounded-lg py-1.5"><p className="text-[11px] font-bold text-slate-800">{r.macros?.[k]}</p><p className="text-[10px] text-slate-400 capitalize">{k === 'calories' ? 'kcal' : k}</p></div>))}</div>
+                        <div className="mt-3 grid grid-cols-4 gap-2 text-center">{['calories', 'protein', 'carbs', 'fat'].map((k) => (<div key={k} className="bg-slate-50 rounded-lg py-1.5"><p className="text-[11px] font-bold text-slate-800">{r.macros?.[k]}</p><p className="text-[10px] text-slate-500 capitalize">{k === 'calories' ? 'kcal' : k}</p></div>))}</div>
                       </button>
                     ))}
                   </div>
@@ -455,9 +455,9 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                     <div className="p-5 flex items-start justify-between gap-3">
                       <button onClick={() => setExpandedSaved(open ? null : plan.id)} className="text-left flex-1 min-w-0">
                         <div className="flex items-center gap-2">{open ? <ChevronDown className="h-4 w-4 text-slate-400" /> : <ChevronRight className="h-4 w-4 text-slate-400" />}<h3 className="font-bold text-slate-900 truncate">{plan.planTitle}</h3></div>
-                        <div className="mt-1.5 ml-6 flex flex-wrap gap-2 text-xs text-slate-500"><span className="bg-slate-100 px-2 py-0.5 rounded-full">{plan.savedAt}</span><span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">{plan.dietGoal}</span><span className="bg-slate-100 px-2 py-0.5 rounded-full">{plan.prepDays} days</span><span className="bg-slate-100 px-2 py-0.5 rounded-full">{plan.recipes?.length || 0} recipes</span></div>
+                        <div className="mt-1.5 ml-6 flex flex-wrap gap-2 text-xs"><span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">{plan.savedAt}</span><span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">{plan.dietGoal}</span><span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">{plan.prepDays} days</span><span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">{plan.recipes?.length || 0} recipes</span></div>
                       </button>
-                      <button onClick={() => handleRemoveSavedPlan(plan.id)} className="text-slate-300 hover:text-rose-500 shrink-0"><Trash2 className="h-4 w-4" /></button>
+                      <button onClick={() => handleRemoveSavedPlan(plan.id)} aria-label={`Delete ${plan.planTitle}`} className="text-slate-400 hover:text-rose-500 shrink-0"><Trash2 className="h-4 w-4" /></button>
                     </div>
                     {open && (<div className="px-5 pb-5 pt-0 ml-6 space-y-2 border-t border-slate-50"><p className="text-sm text-slate-500 pt-3">{plan.summary}</p><div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">{plan.recipes?.map((r) => (<button key={r.id} onClick={() => setSelectedRecipe(r)} className="text-left text-sm bg-slate-50 hover:bg-slate-100 rounded-lg px-3 py-2 flex items-center justify-between transition-colors"><span className="font-medium text-slate-700 truncate">{r.name}</span><ChevronRight className="h-4 w-4 text-slate-400 shrink-0" /></button>))}</div></div>)}
                   </div>); })
@@ -476,7 +476,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <input value={newShopItem} onChange={(e) => setNewShopItem(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAddShoppingItem()} placeholder="Add an item to buy..." className="flex-1 min-w-[180px] px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-                  <button onClick={handleAddShoppingItem} className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-4 py-2.5 transition-colors"><Plus className="h-5 w-5" /></button>
+                  <button onClick={handleAddShoppingItem} aria-label="Add shopping item" className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-4 py-2.5 transition-colors"><Plus className="h-5 w-5" /></button>
                   <a href={mapsLink('supermarket grocery')} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-sm font-semibold bg-white text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50 px-4 py-2.5 rounded-xl transition-colors"><Store className="h-4 w-4" /> Find a store</a>
                 </div>
               </div>
@@ -496,19 +496,19 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                   <ul className="divide-y divide-slate-100">
                     {shoppingItems.map((item) => {
                       const cur = parseFloat(item.price); const lp = lastPrice(item.name); let deal = null;
-                      if (!isNaN(cur) && lp != null) { if (cur < lp * 0.98) deal = <span className="text-xs font-semibold text-emerald-600 flex items-center gap-0.5"><TrendingDown className="h-3.5 w-3.5" /> cheaper than {sym}{fmt(lp)}</span>; else if (cur > lp * 1.02) deal = <span className="text-xs font-semibold text-amber-600 flex items-center gap-0.5"><TrendingUp className="h-3.5 w-3.5" /> up from {sym}{fmt(lp)}</span>; else deal = <span className="text-xs text-slate-400">same as last</span>; }
+                      if (!isNaN(cur) && lp != null) { if (cur < lp * 0.98) deal = <span className="text-xs font-semibold text-emerald-600 flex items-center gap-0.5"><TrendingDown className="h-3.5 w-3.5" /> cheaper than {sym}{fmt(lp)}</span>; else if (cur > lp * 1.02) deal = <span className="text-xs font-semibold text-amber-600 flex items-center gap-0.5"><TrendingUp className="h-3.5 w-3.5" /> up from {sym}{fmt(lp)}</span>; else deal = <span className="text-xs text-slate-500">same as last</span>; }
                       return (
                         <li key={item.id} className="px-4 sm:px-5 py-3">
                           <div className="flex items-center gap-3">
-                            <button onClick={() => toggleShopItem(item.id)} className="shrink-0">{item.checked ? <CheckSquare className="h-5 w-5 text-emerald-600" /> : <Square className="h-5 w-5 text-slate-300" />}</button>
+                            <button onClick={() => toggleShopItem(item.id)} aria-label={`Toggle ${item.name}`} className="shrink-0">{item.checked ? <CheckSquare className="h-5 w-5 text-emerald-600" /> : <Square className="h-5 w-5 text-slate-400" />}</button>
                             <span className={`flex-1 text-sm ${item.checked ? 'line-through text-slate-400' : 'text-slate-700'}`}>{item.name}</span>
                             <a href={mapsLink(item.name)} target="_blank" rel="noreferrer" title="Find nearby" className="flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 shrink-0"><MapPin className="h-4 w-4" /> <span className="hidden sm:inline">Nearby</span></a>
-                            <button onClick={() => removeShopItem(item.id)} className="text-slate-300 hover:text-rose-500 shrink-0"><Trash2 className="h-4 w-4" /></button>
+                            <button onClick={() => removeShopItem(item.id)} aria-label={`Remove ${item.name}`} className="text-slate-400 hover:text-rose-500 shrink-0"><Trash2 className="h-4 w-4" /></button>
                           </div>
                           <div className="mt-2 pl-8 flex items-center gap-2 flex-wrap">
                             <span className="text-sm font-semibold text-slate-400">{sym}</span>
                             <input value={item.price} onChange={(e) => setShopItemPrice(item.id, e.target.value.replace(/[^0-9.]/g, ''))} inputMode="decimal" placeholder="0.00" className="w-24 px-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-                            <button onClick={() => logPrice(item.name, item.price)} disabled={!(parseFloat(item.price) > 0)} title="Log this price" className="flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 disabled:text-slate-300 disabled:cursor-not-allowed"><Tag className="h-3.5 w-3.5" /> Log</button>
+                            <button onClick={() => logPrice(item.name, item.price)} disabled={!(parseFloat(item.price) > 0)} title="Log this price" className="flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 disabled:text-slate-400 disabled:cursor-not-allowed"><Tag className="h-3.5 w-3.5" /> Log</button>
                             {deal}
                           </div>
                         </li>
@@ -521,7 +521,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                     <button onClick={addCheckedToInventory} className="flex items-center gap-1.5 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl transition-colors"><PackagePlus className="h-4 w-4" /> Move checked to kitchen</button>
                     <button onClick={clearCheckedShoppingItems} className="flex items-center gap-1.5 text-sm font-semibold bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50 px-4 py-2 rounded-xl transition-colors"><Check className="h-4 w-4" /> Clear checked</button>
                   </div>
-                  <div className="px-5 pb-4 -mt-1"><p className="text-[11px] text-slate-400 flex items-start gap-1"><Info className="h-3.5 w-3.5 mt-px shrink-0" /> Tap <span className="font-semibold">Log</span> to track a price over time, or move checked items to auto-log what you paid. See trends on the Price Book tab.</p></div>
+                  <div className="px-5 pb-4 -mt-1"><p className="text-[11px] text-slate-500 flex items-start gap-1"><Info className="h-3.5 w-3.5 mt-px shrink-0" /> Tap <span className="font-semibold">Log</span> to track a price over time, or move checked items to auto-log what you paid. See trends on the Price Book tab.</p></div>
                 </div>
               ) : null}
             </div>
@@ -540,14 +540,14 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                   return (
                     <div key={key} className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
                       <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0"><p className="font-bold text-slate-900 truncate capitalize">{entry.name}</p><p className="text-xs text-slate-400">{entry.history.length} record{entry.history.length > 1 ? 's' : ''}</p></div>
+                        <div className="min-w-0"><p className="font-bold text-slate-900 truncate capitalize">{entry.name}</p><p className="text-xs text-slate-500">{entry.history.length} record{entry.history.length > 1 ? 's' : ''}</p></div>
                         <Sparkline data={prices} />
-                        <button onClick={() => removePriceEntry(key)} className="text-slate-300 hover:text-rose-500 shrink-0"><Trash2 className="h-4 w-4" /></button>
+                        <button onClick={() => removePriceEntry(key)} className="text-slate-400 hover:text-rose-500 shrink-0"><Trash2 className="h-4 w-4" /></button>
                       </div>
                       <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                        <div className="bg-slate-50 rounded-lg py-2"><p className="text-sm font-bold text-slate-800 flex items-center justify-center gap-1">{sym}{fmt(last)}{trendDown && <TrendingDown className="h-3.5 w-3.5 text-emerald-600" />}{trendUp && <TrendingUp className="h-3.5 w-3.5 text-amber-500" />}</p><p className="text-[10px] text-slate-400">latest</p></div>
+                        <div className="bg-slate-50 rounded-lg py-2"><p className="text-sm font-bold text-slate-800 flex items-center justify-center gap-1">{sym}{fmt(last)}{trendDown && <TrendingDown className="h-3.5 w-3.5 text-emerald-600" />}{trendUp && <TrendingUp className="h-3.5 w-3.5 text-amber-500" />}</p><p className="text-[10px] text-slate-500">latest</p></div>
                         <div className="bg-emerald-50 rounded-lg py-2"><p className="text-sm font-bold text-emerald-800">{sym}{fmt(low)}</p><p className="text-[10px] text-emerald-600 truncate px-1">lowest{lowStore ? ` - ${lowStore}` : ''}</p></div>
-                        <div className="bg-slate-50 rounded-lg py-2"><p className="text-sm font-bold text-slate-800">{prev != null ? `${sym}${fmt(prev)}` : '-'}</p><p className="text-[10px] text-slate-400">previous</p></div>
+                        <div className="bg-slate-50 rounded-lg py-2"><p className="text-sm font-bold text-slate-800">{prev != null ? `${sym}${fmt(prev)}` : '-'}</p><p className="text-[10px] text-slate-500">previous</p></div>
                       </div>
                     </div>
                   );
@@ -562,7 +562,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div><h2 className="text-lg font-bold text-slate-900 flex items-center gap-2"><Activity className="h-5 w-5 text-emerald-600" /> Today</h2><p className="text-sm text-slate-500 mt-1">{streak > 0 ? `${streak}-day streak. Nice - keep it going.` : 'Log a prep or a meal to start your streak. Every day counts.'}</p></div>
-                  <div className="text-right"><p className="text-3xl font-black text-emerald-700 leading-none">{streak}</p><p className="text-[11px] text-slate-400 uppercase tracking-wide mt-1">day streak</p></div>
+                  <div className="text-right"><p className="text-3xl font-black text-emerald-700 leading-none">{streak}</p><p className="text-[11px] text-slate-500 uppercase tracking-wide mt-1">day streak</p></div>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <button onClick={() => toggleToday('prepped')} className={`flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-all ${logs[todayKey]?.prepped ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>{logs[todayKey]?.prepped ? <CheckSquare className="h-4 w-4" /> : <Square className="h-4 w-4" />} Prepped today</button>
@@ -570,17 +570,17 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center"><p className="text-2xl font-black text-slate-900">{streak}</p><p className="text-[11px] text-slate-400 mt-1">Current streak</p></div>
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center"><p className="text-2xl font-black text-slate-900">{weeklyPct}%</p><p className="text-[11px] text-slate-400 mt-1">This week</p></div>
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center"><p className="text-2xl font-black text-slate-900">{daysLogged}</p><p className="text-[11px] text-slate-400 mt-1">Days logged</p></div>
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center"><p className="text-2xl font-black text-slate-900">{streak}</p><p className="text-[11px] text-slate-500 mt-1">Current streak</p></div>
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center"><p className="text-2xl font-black text-slate-900">{weeklyPct}%</p><p className="text-[11px] text-slate-500 mt-1">This week</p></div>
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 text-center"><p className="text-2xl font-black text-slate-900">{daysLogged}</p><p className="text-[11px] text-slate-500 mt-1">Days logged</p></div>
               </div>
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
                   <h3 className="text-base font-bold text-slate-900">Last 5 weeks</h3>
-                  <div className="flex items-center gap-2 text-[10px] text-slate-400"><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-slate-100 inline-block" /> none</span><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-teal-300 inline-block" /> prepped</span><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-emerald-400 inline-block" /> ate</span><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-emerald-600 inline-block" /> both</span></div>
+                  <div className="flex items-center gap-2 text-[10px] text-slate-500"><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-slate-100 inline-block" /> none</span><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-teal-300 inline-block" /> prepped</span><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-emerald-400 inline-block" /> ate</span><span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-emerald-600 inline-block" /> both</span></div>
                 </div>
                 <div className="grid grid-cols-7 gap-1.5">{heatDays.map((k) => (<button key={k} onClick={() => toggleDayAte(k)} title={k} className={`aspect-square rounded ${cellClass(k)} ${k === todayKey ? 'ring-2 ring-emerald-700' : ''} hover:opacity-80 transition`} />))}</div>
-                <p className="text-[11px] text-slate-400 mt-3">Tap any day to mark you ate a prepped meal. Use the buttons above to log today's prep.</p>
+                <p className="text-[11px] text-slate-500 mt-3">Tap any day to mark you ate a prepped meal. Use the buttons above to log today's prep.</p>
               </div>
             </div>
           )}
@@ -588,7 +588,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
       </main>
 
       <footer className="border-t border-slate-100 bg-white">
-        <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-slate-500">
           <span className="flex items-center gap-1.5"><ChefHat className="h-4 w-4 text-emerald-500" /> PrepPro AI Kitchen</span>
           <span className="flex items-center gap-1"><Info className="h-3.5 w-3.5" /> Preview runs in-memory - data resets on reload</span>
         </div>

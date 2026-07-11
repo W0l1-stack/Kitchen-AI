@@ -47,11 +47,11 @@ export default function Carousel({ slides, onCta }) {
         <ChevronRight className="h-5 w-5" />
       </button>
       <div className="absolute -right-8 -bottom-8 opacity-10"><Icon className="h-40 w-40" /></div>
-      <div className="absolute bottom-4 left-6 sm:left-9 flex gap-1.5 z-10">
+      <div className="absolute bottom-4 left-6 sm:left-9 flex gap-2 z-10">
         {slides.map((_, i) => (
           <button
             key={i} onClick={() => setIdx(i)} aria-label={`Slide ${i + 1}`}
-            className={`h-2 rounded-full transition-all ${i === idx ? 'w-6 bg-white' : 'w-2 bg-white/50'}`}
+            className={`h-3 rounded-full transition-all ${i === idx ? 'w-8 bg-white' : 'w-3 bg-white/50'}`}
           />
         ))}
       </div>

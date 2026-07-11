@@ -1,5 +1,5 @@
 export default function Sparkline({ data }) {
-  if (!data || data.length < 2) return <span className="text-[10px] text-slate-300">one record</span>;
+  if (!data || data.length < 2) return <span className="text-[10px] text-slate-400">one record</span>;
   const w = 84, h = 24, pad = 2;
   const min = Math.min(...data), max = Math.max(...data), range = max - min || 1;
   const pts = data
