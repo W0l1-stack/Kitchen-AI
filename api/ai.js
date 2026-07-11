@@ -13,18 +13,14 @@ export default async function handler(req, res) {
   try {
     const { system, messages, max_tokens } = req.body;
 
-    const groqModel = 'llama-3.3-70b-versatile';
+    const model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 
     const openaiMessages = [];
-    if (system) {
-      openaiMessages.push({ role: 'system', content: system });
-    }
-    if (messages) {
-      openaiMessages.push(...messages);
-    }
+    if (system) openaiMessages.push({ role: 'system', content: system });
+    if (messages) openaiMessages.push(...messages);
 
     const body = {
-      model: groqModel,
+      model,
       messages: openaiMessages,
       max_tokens: max_tokens || 1024,
     };
@@ -45,7 +41,7 @@ export default async function handler(req, res) {
       return;
     }
 
-    const anthropicResponse = {
+    const response = {
       content: [
         {
           type: 'text',
@@ -56,7 +52,7 @@ export default async function handler(req, res) {
 
     res.status(200);
     res.setHeader('content-type', 'application/json');
-    res.send(JSON.stringify(anthropicResponse));
+    res.send(JSON.stringify(response));
   } catch (e) {
     console.error(e);
     res.status(502).json({ error: 'Upstream request failed' });

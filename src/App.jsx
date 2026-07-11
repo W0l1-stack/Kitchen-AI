@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import {
   ChefHat, Plus, Trash2, Check, Sparkles, ShoppingCart, Calendar, Layers, Clock,
   Utensils, Flame, ArrowRight, Info, AlertCircle, RotateCcw, ChevronRight, ChevronLeft,
@@ -6,134 +6,16 @@ import {
   Store, Repeat, Activity, TrendingUp, TrendingDown, Tag, Home, Menu,
 } from 'lucide-react';
 import { usePersistentState } from './usePersistentState';
-import StoreMap from './StoreMap';
-
-const MODEL_NAME = 'claude-sonnet-4-6';
-
-const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-
-const INITIAL_INGREDIENTS = [
-  { id: '1', name: 'Chicken Breast', category: 'Proteins', quantity: '500g', status: 'In Stock', expiry: iso(1) },
-  { id: '2', name: 'Broccoli', category: 'Vegetables', quantity: '2 heads', status: 'In Stock', expiry: iso(5) },
-  { id: '3', name: 'Sweet Potatoes', category: 'Grains & Carbs', quantity: '4 medium', status: 'In Stock', expiry: '' },
-  { id: '4', name: 'Brown Rice', category: 'Grains & Carbs', quantity: '1kg', status: 'In Stock', expiry: '' },
-  { id: '5', name: 'Olive Oil', category: 'Pantry & Oils', quantity: 'Half bottle', status: 'In Stock', expiry: '' },
-  { id: '6', name: 'Garlic', category: 'Pantry & Oils', quantity: '1 bulb', status: 'In Stock', expiry: '' },
-  { id: '7', name: 'Greek Yogurt', category: 'Dairy & Eggs', quantity: '500g', status: 'In Stock', expiry: iso(3) },
-  { id: '8', name: 'Spinach', category: 'Vegetables', quantity: '1 bag', status: 'Low Stock', expiry: iso(2) },
-];
-
-const CATEGORIES = ['Proteins', 'Vegetables', 'Grains & Carbs', 'Dairy & Eggs', 'Pantry & Oils', 'Spices & Seasoning', 'Other'];
-const STATUSES = ['In Stock', 'Low Stock', 'Out of Stock'];
-const DIET_GOALS = ['Balanced', 'High Protein', 'Low Carb', 'Vegetarian', 'Budget-Friendly', 'Quick & Easy'];
-
-const STATUS_STYLES = {
-  'In Stock': 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-  'Low Stock': 'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
-  'Out of Stock': 'bg-rose-50 text-rose-600 ring-1 ring-rose-200',
-};
-
-const CURRENCIES = { NGN: '\u20a6', USD: '$', GBP: '\u00a3', EUR: '\u20ac', GHS: 'GH\u20b5', KES: 'KSh', ZAR: 'R', INR: '\u20b9', CAD: 'C$', AUD: 'A$' };
-
-const safeConfirm = (msg) => { try { return window.confirm(msg); } catch { return true; } };
-
-const extractJson = (text) => {
-  if (!text) throw new Error('Empty response');
-  let t = text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-  const start = t.indexOf('{'), end = t.lastIndexOf('}');
-  if (start === -1 || end === -1) throw new Error('No JSON found');
-  return JSON.parse(t.slice(start, end + 1));
-};
-
-const daysUntil = (dateStr) => {
-  if (!dateStr) return null;
-  const d = new Date(dateStr + 'T00:00:00');
-  if (isNaN(d)) return null;
-  const now = new Date(); now.setHours(0, 0, 0, 0);
-  return Math.round((d - now) / 86400000);
-};
-
-// ---- presentational helpers ----
-const Sk = ({ className = '' }) => <div className={`animate-pulse bg-slate-200 rounded ${className}`} />;
-
-function PlanSkeleton() {
-  return (
-    <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-100 p-6 space-y-3">
-        <Sk className="h-6 w-2/3" /><Sk className="h-4 w-full" /><Sk className="h-4 w-5/6" />
-        <div className="flex gap-2 pt-2"><Sk className="h-6 w-24 rounded-full" /><Sk className="h-6 w-24 rounded-full" /><Sk className="h-6 w-28 rounded-full" /></div>
-      </div>
-      <div className="bg-white rounded-2xl border border-slate-100 p-6 space-y-2">
-        <Sk className="h-5 w-40 mb-2" />{[0, 1, 2].map((i) => <Sk key={i} className="h-12 w-full" />)}
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="bg-white rounded-2xl border border-slate-100 p-5 space-y-3">
-            <Sk className="h-5 w-1/2" /><Sk className="h-3 w-3/4" />
-            <div className="grid grid-cols-4 gap-2">{[0, 1, 2, 3].map((j) => <Sk key={j} className="h-10" />)}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Sparkline({ data }) {
-  if (!data || data.length < 2) return <span className="text-[10px] text-slate-300">one record</span>;
-  const w = 84, h = 24, pad = 2;
-  const min = Math.min(...data), max = Math.max(...data), range = max - min || 1;
-  const pts = data.map((v, i) => `${(pad + (i / (data.length - 1)) * (w - 2 * pad)).toFixed(1)},${(h - pad - ((v - min) / range) * (h - 2 * pad)).toFixed(1)}`).join(' ');
-  const up = data[data.length - 1] > data[0];
-  return <svg width={w} height={h}><polyline points={pts} fill="none" stroke={up ? '#f59e0b' : '#10b981'} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" /></svg>;
-}
-
-function Carousel({ slides, onCta }) {
-  const [idx, setIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setIdx((i) => (i + 1) % slides.length), 5000);
-    return () => clearInterval(t);
-  }, [slides.length, paused]);
-  const s = slides[idx];
-  const Icon = s.Icon;
-  const go = (d) => setIdx((i) => (i + d + slides.length) % slides.length);
-  return (
-    <div className={`relative overflow-hidden rounded-2xl p-6 sm:p-9 text-white bg-gradient-to-br ${s.bg} shadow-sm`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative z-10 max-w-xl">
-        <div className="inline-flex items-center justify-center h-11 w-11 rounded-xl bg-white/20 backdrop-blur mb-4"><Icon className="h-6 w-6" /></div>
-        <h2 className="text-2xl sm:text-3xl font-black tracking-tight">{s.title}</h2>
-        <p className="mt-2 text-sm sm:text-base text-white/90 leading-relaxed">{s.subtitle}</p>
-        <button onClick={() => onCta(s.tab)} className="mt-5 inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-white/90 transition-colors">{s.cta} <ArrowRight className="h-4 w-4" /></button>
-      </div>
-      <button onClick={() => go(-1)} aria-label="Previous" className="absolute left-2 top-1/2 -translate-y-1/2 z-10 h-8 w-8 rounded-full bg-white/20 hover:bg-white/30 hidden sm:flex items-center justify-center"><ChevronLeft className="h-5 w-5" /></button>
-      <button onClick={() => go(1)} aria-label="Next" className="absolute right-2 top-1/2 -translate-y-1/2 z-10 h-8 w-8 rounded-full bg-white/20 hover:bg-white/30 hidden sm:flex items-center justify-center"><ChevronRight className="h-5 w-5" /></button>
-      <div className="absolute -right-8 -bottom-8 opacity-10"><Icon className="h-40 w-40" /></div>
-      <div className="absolute bottom-4 left-6 sm:left-9 flex gap-1.5 z-10">
-        {slides.map((_, i) => <button key={i} onClick={() => setIdx(i)} aria-label={`Slide ${i + 1}`} className={`h-2 rounded-full transition-all ${i === idx ? 'w-6 bg-white' : 'w-2 bg-white/50'}`} />)}
-      </div>
-    </div>
-  );
-}
-
-function RotatingTips() {
-  const tips = [
-    { t: 'Add use-by dates', d: 'The planner cooks soon-to-spoil items first.' },
-    { t: 'Tight week?', d: 'Turn on Pantry-only or set a budget cap.' },
-    { t: 'Log your prices', d: 'Spot a deal when staples get cheaper.' },
-    { t: 'Keep the streak', d: 'Tick off prep and meals on Consistency.' },
-  ];
-  const [i, setI] = useState(0);
-  useEffect(() => { const t = setInterval(() => setI((p) => (p + 1) % tips.length), 4000); return () => clearInterval(t); }, []);
-  const tip = tips[i];
-  return (
-    <div className="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl shadow-sm p-5 text-white">
-      <div className="flex items-center gap-2 mb-1"><Sparkles className="h-4 w-4 text-amber-300" /><p className="font-bold text-sm">{tip.t}</p></div>
-      <p className="text-xs text-emerald-50 leading-relaxed min-h-[32px]">{tip.d}</p>
-      <div className="flex gap-1.5 mt-2">{tips.map((_, k) => <span key={k} className={`h-1.5 rounded-full transition-all ${k === i ? 'w-4 bg-white' : 'w-1.5 bg-white/40'}`} />)}</div>
-    </div>
-  );
-}
+const StoreMap = lazy(() => import('./StoreMap'));
+import Carousel from './components/Carousel';
+import TipCard from './components/TipCard';
+import { PlanSkeleton, Sk } from './components/Skeleton';
+import Sparkline from './components/Sparkline';
+import ExpiryChip from './components/ExpiryChip';
+import {
+  iso, INITIAL_INGREDIENTS, CATEGORIES, STATUSES, DIET_GOALS,
+  STATUS_STYLES, CURRENCIES, safeConfirm, extractJson, daysUntil, callAIWithRetry,
+} from './utils/helpers';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -217,17 +99,6 @@ export default function App() {
   const handleLoadPresets = () => { if (safeConfirm('Reset current kitchen items to the initial quick-start kit?')) setIngredients(INITIAL_INGREDIENTS); };
   const handleClearAllIngredients = () => { if (safeConfirm('Clear all items in your kitchen inventory?')) setIngredients([]); };
 
-  const callClaudeWithRetry = async (body, retries = 4, delay = 1000) => {
-    for (let i = 0; i < retries; i++) {
-      try {
-        const r = await fetch('/api/anthropic', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        if (r.ok) return await r.json();
-      } catch (err) { if (i === retries - 1) throw err; }
-      await new Promise((res) => setTimeout(res, delay * Math.pow(2, i)));
-    }
-    throw new Error('Failed after multiple attempts');
-  };
-
   const handleGenerateMealPrepPlan = async () => {
     setLoading(true); setError(null);
     const availableList = ingredients.filter((ing) => ing.status !== 'Out of Stock').map((ing) => `${ing.name} (${ing.quantity}) [${ing.category}]`).join(', ');
@@ -254,7 +125,7 @@ Exclude / avoid (allergies): ${excludeIngredients || 'None'}.
 ${constraints.length ? 'CONSTRAINTS:\n- ' + constraints.join('\n- ') : 'No extra constraints.'}`;
 
     try {
-      const data = await callClaudeWithRetry({ model: MODEL_NAME, max_tokens: 4000, system: systemPrompt, messages: [{ role: 'user', content: userQuery }] });
+      const data = await callAIWithRetry({ max_tokens: 4000, system: systemPrompt, messages: [{ role: 'user', content: userQuery }] });
       const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
       const jsonPlan = extractJson(text);
       setMealPlan(jsonPlan); setCompletedBatchSteps({});
@@ -302,7 +173,7 @@ ${constraints.length ? 'CONSTRAINTS:\n- ' + constraints.join('\n- ') : 'No extra
 {"prices":[{"name":"string","price":number}]}
 Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userArea.trim() : ''} for each item. Numbers only.`;
     try {
-      const data = await callClaudeWithRetry({ model: MODEL_NAME, max_tokens: 1500, system, messages: [{ role: 'user', content: `Items: ${names.join(', ')}` }] });
+      const data = await callAIWithRetry({ max_tokens: 1500, system, messages: [{ role: 'user', content: `Items: ${names.join(', ')}` }] });
       const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
       const parsed = extractJson(text); const map = {};
       (parsed.prices || []).forEach((p) => { if (p && p.name != null) map[String(p.name).toLowerCase()] = p.price; });
@@ -388,7 +259,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 ))}
               </nav>
             </div>
-            <RotatingTips />
+            <TipCard />
           </div>
         </aside>
 
@@ -610,7 +481,7 @@ Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userAr
                 </div>
               </div>
 
-              <StoreMap area={userArea} height={340} />
+              <Suspense fallback={<Sk className="h-[340px] w-full" />}><StoreMap area={userArea} height={340} /></Suspense>
               {pricing && (
                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-2">
                   <div className="flex items-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin text-emerald-600" /> Estimating prices...</div>
