@@ -302,7 +302,7 @@ ${constraints.length ? 'CONSTRAINTS:\n- ' + constraints.join('\n- ') : 'No extra
 {"prices":[{"name":"string","price":number}]}
 Approximate single-unit price in ${currency}${userArea.trim() ? ' for ' + userArea.trim() : ''} for each item. Numbers only.`;
     try {
-      const data = await callClaudeWithRetry({ model: MODEL_NAME, max_tokens: 1500, system, messages: [{ role: 'user', content: `Items: ${names.join(', ')}` }], tools: [{ type: 'web_search_20250305', name: 'web_search' }] });
+      const data = await callClaudeWithRetry({ model: MODEL_NAME, max_tokens: 1500, system, messages: [{ role: 'user', content: `Items: ${names.join(', ')}` }] });
       const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
       const parsed = extractJson(text); const map = {};
       (parsed.prices || []).forEach((p) => { if (p && p.name != null) map[String(p.name).toLowerCase()] = p.price; });
